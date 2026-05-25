@@ -2,6 +2,8 @@
 
 Premium mobile-first personal finance journal built with Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui, Supabase Auth/Postgres/RLS, Recharts, and Google Gemini via `@google/genai`.
 
+This repo is standardized on `pnpm` via Corepack (`packageManager: pnpm@11.3.0`).
+
 ## Features
 
 - Landing, login, register, dashboard, transactions, budgets, reports, AI assistant, and settings pages
@@ -19,7 +21,7 @@ Premium mobile-first personal finance journal built with Next.js App Router, Typ
 1. Install dependencies:
 
 ```bash
-npm install
+corepack pnpm install
 ```
 
 2. Create `.env.local` from `.env.example`:
@@ -30,6 +32,10 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_your_key
 GEMINI_API_KEY=your_google_gemini_api_key
 GEMINI_MODEL=gemini-2.5-flash
 SUPABASE_SERVICE_ROLE_KEY=
+
+# Optional: comma-separated mobile/device dev origins such as
+# NEXT_ALLOWED_DEV_ORIGINS=http://192.168.100.4:3000
+NEXT_ALLOWED_DEV_ORIGINS=
 ```
 
 3. In Supabase, run `supabase/schema.sql` in the SQL editor.
@@ -39,13 +45,13 @@ SUPABASE_SERVICE_ROLE_KEY=
 5. Start development:
 
 ```bash
-npm run dev
+corepack pnpm dev
 ```
 
 6. Production build:
 
 ```bash
-npm run build
+corepack pnpm build
 ```
 
 ## Security Notes
@@ -74,7 +80,7 @@ Deploy on Vercel with the same environment variables. Supabase public URL/key ca
 
 ## Production Checklist
 
-- [ ] Run `npm run lint` and `npm run build` locally before deployment.
+- [ ] Run `corepack pnpm lint` and `corepack pnpm build` locally before deployment.
 - [ ] Run `supabase/schema.sql` in Supabase and confirm RLS is enabled on all five app tables.
 - [ ] Confirm Supabase Auth email/password is enabled and site URLs/redirect URLs include your Vercel domain.
 - [ ] Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in Vercel.

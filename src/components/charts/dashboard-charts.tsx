@@ -100,7 +100,13 @@ export function DashboardCharts({
         </CardHeader>
         <CardContent className="h-64 px-2 sm:h-72 sm:px-6">
           {analytics.dailyCashflow.length ? (
-            <ResponsiveContainer width="100%" height="100%">
+            <ResponsiveContainer
+              width="100%"
+              height="100%"
+              minWidth={0}
+              minHeight={0}
+              debounce={40}
+            >
               <AreaChart data={analytics.dailyCashflow} margin={{ left: 0, right: 8 }}>
                 <defs>
                   <linearGradient id="income" x1="0" x2="0" y1="0" y2="1">
@@ -167,7 +173,13 @@ export function DashboardCharts({
         </CardHeader>
         <CardContent className="h-64 px-2 sm:h-72 sm:px-6">
           {analytics.expenseByCategory.length ? (
-            <ResponsiveContainer width="100%" height="100%">
+            <ResponsiveContainer
+              width="100%"
+              height="100%"
+              minWidth={0}
+              minHeight={0}
+              debounce={40}
+            >
               <PieChart>
                 <Pie
                   data={expenseByCategory}

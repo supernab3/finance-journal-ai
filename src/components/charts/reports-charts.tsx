@@ -130,7 +130,13 @@ export function ReportsCharts({
           <CardTitle>{labels.netCashflowTrend}</CardTitle>
         </CardHeader>
         <CardContent className="h-72 px-2 sm:h-80 sm:px-6">
-          <ResponsiveContainer width="100%" height="100%">
+          <ResponsiveContainer
+            width="100%"
+            height="100%"
+            minWidth={0}
+            minHeight={0}
+            debounce={40}
+          >
             <LineChart data={dailyCashflow} margin={{ left: 0, right: 8 }}>
               <CartesianGrid stroke="oklch(1 0 0 / 8%)" vertical={false} />
               <XAxis
@@ -174,7 +180,7 @@ export function ReportsCharts({
               </span>
               {labels.categorySpending}
             </CardTitle>
-        </CardHeader>
+          </CardHeader>
           <CardContent className="px-3 pb-4 sm:px-5">
             {hasCategoryData ? (
               <div
@@ -183,7 +189,13 @@ export function ReportsCharts({
                 aria-label={labels.categorySpending}
                 style={{ height: categoryChartHeight }}
               >
-                <ResponsiveContainer width="100%" height="100%" debounce={40}>
+                <ResponsiveContainer
+                  width="100%"
+                  height="100%"
+                  minWidth={0}
+                  minHeight={0}
+                  debounce={40}
+                >
                   <BarChart
                     data={categoryData}
                     layout="vertical"
